@@ -96,7 +96,7 @@ class DoctorCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 40), // زيادة المسافة تحت الصورة
+            const SizedBox(height: 40),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Column(
@@ -196,7 +196,7 @@ class DoctorCardAdjusted extends StatelessWidget {
 
     return SizedBox(
       width: 240,
-      height: 680, // خليت الكارت أطول شوية
+      height: 600,
       child: Card(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         elevation: 4,
@@ -224,7 +224,7 @@ class DoctorCardAdjusted extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 60), // فرق أكبر يخلي الزرار ينزل
+            const SizedBox(height: 40), // فرق أكبر يخلي الزرار ينزل
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Column(
@@ -374,7 +374,7 @@ class DoctorsSection extends StatelessWidget {
                       image: AppAssets.doc1,
                       smallImage: AppAssets.icondrwalid,
                       name: "Walid Hishalawy",
-                      description: "Podcasting operational change\nmanagement inside of workflows to \nestablish a framework.",
+                      description: "Podcasting operational change management inside of workflows to establish a framework.",
                       title: 'FOUNDER / CHIEF SURGEON',
                     ),
                     SizedBox(width: 15),
@@ -382,7 +382,7 @@ class DoctorsSection extends StatelessWidget {
                       image: AppAssets.doc2,
                       smallImage: AppAssets.icondrs,
                       name: "Anna Wilson",
-                      description: "Quickly disseminate superior deliverables\nwhereas web-enabled applications.\nQuickly drive clicks-and-mortar catalysts.",
+                      description: "Quickly disseminate superior deliverables whereas web-enabled applications. Quickly drive clicks-and-mortar catalysts.",
                       title: 'ASSISTANT SURGEON',
                     ),
                     SizedBox(width: 15),
@@ -390,7 +390,7 @@ class DoctorsSection extends StatelessWidget {
                       image: AppAssets.doc3,
                       smallImage: AppAssets.icondrs,
                       name: "Peggie Cannon",
-                      description: "Seamlessly visualize quality intellectual\ncapital without superior collaboration and\ninstalled base portals.",
+                      description: "Seamlessly visualize quality intellectual capital without superior collaboration and installed base portals.",
                       title: 'LEAD NURSE',
                     ),
                     SizedBox(width: 15),
@@ -398,7 +398,7 @@ class DoctorsSection extends StatelessWidget {
                       image: AppAssets.doc4,
                       smallImage: AppAssets.icondrs,
                       name: "Hubert Jackson",
-                      description: "Energistically scale future-proof core \ncompetencies vis-a-vis impactful\nexperiences with optimal networks.",
+                      description: "Energistically scale future-proof core competencies vis-a-vis impactful experiences with optimal networks.",
                       title: 'NURSE',
                     ),
                   ],
