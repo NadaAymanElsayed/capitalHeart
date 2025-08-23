@@ -54,25 +54,52 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/testimonials/
+    - assets/testimonials/1.png
+    - assets/testimonials/2.png
+    - assets/testimonials/3.png
+    - assets/testimonials/4.png
+    - assets/testimonials/frame.png
     - assets/images/homereview.png
     - assets/images/home.png
     - assets/images/logo.png
+    - assets/images/hero.png
     - assets/images/1.png
     - assets/images/2.png
     - assets/images/3.png
     - assets/images/4.png
+    - assets/images/5.png
     - assets/images/docw.png
     - assets/images/doc1.png
     - assets/images/doc2.png
     - assets/images/doc3.png
     - assets/images/doc4.png
     - assets/images/heart.png
+    - assets/images/background.png
     - assets/images/team.png
     - assets/images/signature/darkmode.png
     - assets/images/signature/lightmode.png
     - assets/images/icondra.png
     - assets/images/icondrw.png
+    - assets/images/services_section/heart.png
+    - assets/images/services_section/phone.png
+    - assets/images/services_section/location.png
+    - assets/images/help_section/1.png
+    - assets/images/help_section/2.png
+    - assets/images/help_section/3.png
+    - assets/images/blog/blog1.png
+    - assets/images/blog/blog2.png
+    - assets/images/blog/blog3.png
+    - assets/images/subscribe/dark.png
+    - assets/images/subscribe/light.png
+    - assets/images/medical_team/1.png
+    - assets/images/medical_team/3.png
+    - assets/images/medical_team/2.png
+    - assets/images/medical_team/4.png
+    - assets/images/partnerSection/1.png
+    - assets/images/partnerSection/3.png
+    - assets/images/partnerSection/2.png
+    - assets/images/partnerSection/4.png
+    - assets/images/partnerSection/5.png
 
 
 
@@ -95,6 +122,18 @@ flutter:
     - family: Roboto
       fonts:
         - asset: assets/fonts/Roboto.ttf
+          weight: 700
+
+
+    - family: Montserrat-Italic
+      fonts:
+        - asset: assets/fonts/Montserrat-Italic.ttf
+          weight: 700
+
+
+    - family: Montserrat
+      fonts:
+        - asset: assets/fonts/Montserrat.ttf
           weight: 700
 
 

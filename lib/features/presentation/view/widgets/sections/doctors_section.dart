@@ -136,25 +136,32 @@ class DoctorCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: isDark ? Colors.white : AppColors.darkGray, // لون الخلفية حسب الثيم
-                      foregroundColor: isDark ? Colors.black : Colors.white,    // لون النص حسب الخلفية
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: isDark ? Colors.white : AppColors.darkGray,
+                          foregroundColor: isDark ? Colors.black : Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                        ),
+                        child: const Text(
+                          "FIND OUT MORE",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: 'Roboto',
+                          ),
+                        ),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-                    ),
-                    child: const Text(
-                      "FIND OUT MORE",
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Roboto',
-                      ),
-                    ),
+                    ],
                   )
+
+
 
                 ],
               ),
@@ -165,6 +172,132 @@ class DoctorCard extends StatelessWidget {
     );
   }
 }
+class DoctorCardAdjusted extends StatelessWidget {
+  final String image;
+  final String smallImage;
+  final String title;
+  final String name;
+  final String description;
+
+  const DoctorCardAdjusted({
+    super.key,
+    required this.image,
+    required this.smallImage,
+    required this.name,
+    required this.description,
+    required this.title
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color textColor = isDark ? Colors.white : Colors.black;
+    final Color secondaryTextColor = isDark ? Colors.white70 : Colors.black54;
+
+    return SizedBox(
+      width: 240,
+      height: 680, // خليت الكارت أطول شوية
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        elevation: 4,
+        child: Column(
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                  child: Image.asset(
+                    image,
+                    height: 220,
+                    width: double.infinity,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                Positioned(
+                  top: 190,
+                  left: (240 / 2) - 30,
+                  child: CircleAvatar(
+                    radius: 30,
+                    backgroundImage: AssetImage(smallImage),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 60), // فرق أكبر يخلي الزرار ينزل
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                        color: textColor,
+                        fontFamily: 'Roboto'
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    width: 60,
+                    height: 2,
+                    color: AppColors.orange,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    name,
+                    style: TextStyle(
+                        fontWeight: FontWeight.w300,
+                        fontSize: 20,
+                        color: textColor,
+                        fontFamily: 'Playfair'
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    description,
+                    style: TextStyle(
+                        color: secondaryTextColor,
+                        fontSize: 12,
+                        fontFamily: 'Roboto'
+                    ),
+                  ),
+                  const SizedBox(height: 30), // زيادة تحت الزرار
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: isDark ? Colors.white : AppColors.darkGray,
+                          foregroundColor: isDark ? Colors.black : Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                        ),
+                        child: const Text(
+                          "FIND OUT MORE",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: 'Roboto',
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 
 
 
@@ -237,7 +370,7 @@ class DoctorsSection extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
-                    DoctorCard(
+                    DoctorCardAdjusted(
                       image: AppAssets.doc1,
                       smallImage: AppAssets.icondrwalid,
                       name: "Walid Hishalawy",
@@ -261,7 +394,7 @@ class DoctorsSection extends StatelessWidget {
                       title: 'LEAD NURSE',
                     ),
                     SizedBox(width: 15),
-                    DoctorCard(
+                    DoctorCardAdjusted(
                       image: AppAssets.doc4,
                       smallImage: AppAssets.icondrs,
                       name: "Hubert Jackson",
@@ -270,6 +403,7 @@ class DoctorsSection extends StatelessWidget {
                     ),
                   ],
                 ),
+
               ),
             ),
           ),
@@ -400,7 +534,44 @@ class DoctorsSection extends StatelessWidget {
 
 
 
-
+/*
+Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: const [
+                    DoctorCard(
+                      image: AppAssets.doc1,
+                      smallImage: AppAssets.icondrwalid,
+                      name: "Walid Hishalawy",
+                      description: "Podcasting operational change\nmanagement inside of workflows to \nestablish a framework.",
+                      title: 'FOUNDER / CHIEF SURGEON',
+                    ),
+                    SizedBox(width: 15),
+                    DoctorCard(
+                      image: AppAssets.doc2,
+                      smallImage: AppAssets.icondrs,
+                      name: "Anna Wilson",
+                      description: "Quickly disseminate superior deliverables\nwhereas web-enabled applications.\nQuickly drive clicks-and-mortar catalysts.",
+                      title: 'ASSISTANT SURGEON',
+                    ),
+                    SizedBox(width: 15),
+                    DoctorCard(
+                      image: AppAssets.doc3,
+                      smallImage: AppAssets.icondrs,
+                      name: "Peggie Cannon",
+                      description: "Seamlessly visualize quality intellectual\ncapital without superior collaboration and\ninstalled base portals.",
+                      title: 'LEAD NURSE',
+                    ),
+                    SizedBox(width: 15),
+                    DoctorCard(
+                      image: AppAssets.doc4,
+                      smallImage: AppAssets.icondrs,
+                      name: "Hubert Jackson",
+                      description: "Energistically scale future-proof core \ncompetencies vis-a-vis impactful\nexperiences with optimal networks.",
+                      title: 'NURSE',
+                    ),
+                  ],
+                ),
+ */
 
 
 /*

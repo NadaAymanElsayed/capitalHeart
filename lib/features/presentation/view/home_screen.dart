@@ -2,10 +2,12 @@ import 'package:capital_heart/features/presentation/view/widgets/sections/about_
 import 'package:capital_heart/features/presentation/view/widgets/sections/blog_section.dart';
 import 'package:capital_heart/features/presentation/view/widgets/sections/contact_section.dart';
 import 'package:capital_heart/features/presentation/view/widgets/sections/doctors_section.dart';
-import 'package:capital_heart/features/presentation/view/widgets/sections/footer_section.dart';
 import 'package:capital_heart/features/presentation/view/widgets/sections/help_section.dart';
 import 'package:capital_heart/features/presentation/view/widgets/sections/hero_section.dart';
+import 'package:capital_heart/features/presentation/view/widgets/sections/medical_team.dart';
+import 'package:capital_heart/features/presentation/view/widgets/sections/partners_section.dart';
 import 'package:capital_heart/features/presentation/view/widgets/sections/services_section.dart';
+import 'package:capital_heart/features/presentation/view/widgets/sections/subscribe.dart';
 import 'package:capital_heart/features/presentation/view/widgets/sections/tap_nav_bar.dart';
 import 'package:capital_heart/features/presentation/view/widgets/sections/testimonials_section.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +37,9 @@ class HomeScreen extends StatelessWidget {
                   TestimonialsSection(),
                   BlogSection(),
                   ContactSection(),
-                  FooterSection(),
+                  Subscribe(),
+                  MedicalTeam(),
+                  PartnersSection(),
                 ],
               ),
             ),

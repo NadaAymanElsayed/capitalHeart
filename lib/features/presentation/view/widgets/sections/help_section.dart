@@ -10,10 +10,11 @@ class HelpSection extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color primaryTextColor = isDark ? AppColors.white : Colors.black;
     final Color secondaryTextColor = isDark ? Colors.white70 : Colors.black54;
-    final Color containerBackground = isDark ? AppColors.gray : AppColors.darkGray1;
+    final Color containerBackground = isDark ? AppColors.black : AppColors.white;
 
     return Container(
-      color: isDark ? AppColors.gray : AppColors.darkGray1,
+      height: 1000,
+      color: isDark ? Colors.black : AppColors.white,
       padding: const EdgeInsets.all(40.0),
       child: Stack(
         children: [
@@ -29,7 +30,12 @@ class HelpSection extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 10,),
+              Container(
+                width: 60,
+                height: 2,
+                color: AppColors.orange,
+              ),
               RichText(
                 text: TextSpan(
                   style: const TextStyle(
@@ -50,14 +56,15 @@ class HelpSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const SizedBox(
+              SizedBox(
                 width: 500,
                 child: Text(
-                  'Quality healthcare services delivered "where" patients live and work in order to help individuals, families and communities achieve and maintain optimal health.',
+                  'Credibly innovate granular internal or “organic“ sources whereas high standards in web-readiness. Energistically scale future-proof core competencies vis-a-vis impactful experiences. Dramatically synthesize integrated schemas with optimal networks.',
                   style: TextStyle(
-                    color: Colors.grey,
-                    fontSize: 16,
+                    color: primaryTextColor,
+                    fontSize: 19,
                     height: 1.6,
+                    fontFamily: 'Roboto'
                   ),
                 ),
               ),
@@ -69,11 +76,12 @@ class HelpSection extends StatelessWidget {
             top: 0,
             right: 0,
             child: Container(
-              width: 300,
+              width: 404,
+              height: 333,
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                border: Border.all(color: primaryTextColor, width: 2),
-                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: primaryTextColor, width: 4),
+                borderRadius: BorderRadius.circular(1),
                 color: containerBackground,
               ),
               child: Column(
@@ -86,6 +94,12 @@ class HelpSection extends StatelessWidget {
                       fontSize: 12,
                       letterSpacing: 1.2,
                     ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: 60,
+                    height: 2,
+                    color: AppColors.orange,
                   ),
                   const SizedBox(height: 8),
                   Container(
@@ -153,10 +167,39 @@ class HelpSection extends StatelessWidget {
               ),
             ),
           ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  HelpCard(
+                    image: AppAssets.help1,
+                    title: 'Heart surgery',
+                    description:
+                    'Interactively procrastinate high-payoff content without backward-compatible data. Quickly cultivate optimal processes.',
+                  ),
+                  HelpCard(
+                    image: AppAssets.help2,
+                    title: 'Heart transplant',
+                    description:
+                    'Globally incubate standards compliant channels before scalable benefits. Quickly disseminate superior deliverable applications.',
+                  ),
+                  HelpCard(
+                    image: AppAssets.help3,
+                    title: 'Valve diseases',
+                    description:
+                    'Continually reintermediate integrated processes through technically sound intellectual capital. Holistically foster superior methodologies.',
+                  ),
+                ],
+              ),
+            ],
+          ),
 
           Positioned(
-            top: 900,
             right: 50,
+            bottom: 250,
             child: InkWell(
               onTap: () {},
               child: Text(
@@ -164,12 +207,53 @@ class HelpSection extends StatelessWidget {
                 style: TextStyle(color: AppColors.orange),
               ),
             ),
-          )
+          ),
         ],
       ),
     );
   }
 }
+class HelpCard extends StatelessWidget {
+  final String image;
+  final String title;
+  final String description;
+
+  const HelpCard({
+    super.key,
+    required this.image,
+    required this.title,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 300.0),
+      child: SizedBox(
+        width: 200,
+        child: Column(
+          children: [
+            Image.asset(image),
+            SizedBox(height: 20,),
+            Text(title),
+            SizedBox(height: 5,),
+            Container(
+              width: 60,
+              height: 2,
+              color: AppColors.orange,
+            ),
+            SizedBox(height: 5,),
+            Text(
+              description,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 
 // class HelpSection extends StatelessWidget {
 //   const HelpSection({super.key});
