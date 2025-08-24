@@ -2,92 +2,92 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constant/assets/assets.dart';
 import '../../../../../main.dart';
 
-class TopNavBar extends StatelessWidget {
-  final VoidCallback onThemeChanged;
-  const TopNavBar({super.key, required this.onThemeChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    final bool desktop = isDesktop(context);
-    final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
-
-    return Container(
-      color: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.25),
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      child: Row(
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(width: 40),
-              Image.asset(AppAssets.logo),
-            ],
-          ),
-          const Spacer(),
-          if (desktop) ...[
-            _NavLink(text: 'Home', isDarkMode: isDarkMode),
-            _NavLink(text: 'About us', isDarkMode: isDarkMode),
-            _NavLink(text: 'Services', isDarkMode: isDarkMode),
-            _NavLink(text: 'Pages', isDarkMode: isDarkMode),
-            _NavLink(text: 'News', isDarkMode: isDarkMode),
-            _NavLink(text: 'Portfolio', isDarkMode: isDarkMode),
-            _NavLink(text: 'Shop', isDarkMode: isDarkMode),
-            const SizedBox(width: 12),
-            IconButton(
-              onPressed: onThemeChanged,
-              icon: Icon(
-                isDarkMode ? Icons.dark_mode : Icons.light_mode,
-                color: isDarkMode ? Colors.white : Colors.black,
-              ),
-            ),
-            IconButton(
-              onPressed: () {
-                // تغيير اللغة
-              },
-              icon: Icon(Icons.language, color: isDarkMode ? Colors.white : Colors.black),
-            ),
-            const SizedBox(width: 12),
-            const _PrimaryCTA(text: 'Book an appointment'),
-          ] else ...[
-            const _PrimaryCTA(text: 'Book'),
-            const SizedBox(width: 8),
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.menu, color: Colors.white),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _NavLink extends StatelessWidget {
-  final String text;
-  final bool isDarkMode;
-  const _NavLink({required this.text, required this.isDarkMode});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: isDarkMode ? Colors.white : Colors.black,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-}
+// class TopNavBar extends StatelessWidget {
+//   final VoidCallback onThemeChanged;
+//   const TopNavBar({super.key, required this.onThemeChanged});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final bool desktop = isDesktop(context);
+//     final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
+//
+//     return Container(
+//       color: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.25),
+//       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+//       child: Row(
+//         children: [
+//           Row(
+//             mainAxisSize: MainAxisSize.min,
+//             children: [
+//               const SizedBox(width: 40),
+//               Image.asset(AppAssets.logo),
+//             ],
+//           ),
+//           const Spacer(),
+//           if (desktop) ...[
+//             _NavLink(text: 'Home', isDarkMode: isDarkMode),
+//             _NavLink(text: 'About us', isDarkMode: isDarkMode),
+//             _NavLink(text: 'Services', isDarkMode: isDarkMode),
+//             _NavLink(text: 'Pages', isDarkMode: isDarkMode),
+//             _NavLink(text: 'News', isDarkMode: isDarkMode),
+//             _NavLink(text: 'Portfolio', isDarkMode: isDarkMode),
+//             _NavLink(text: 'Shop', isDarkMode: isDarkMode),
+//             const SizedBox(width: 12),
+//             IconButton(
+//               onPressed: onThemeChanged,
+//               icon: Icon(
+//                 isDarkMode ? Icons.dark_mode : Icons.light_mode,
+//                 color: isDarkMode ? Colors.white : Colors.black,
+//               ),
+//             ),
+//             IconButton(
+//               onPressed: () {
+//                 // تغيير اللغة
+//               },
+//               icon: Icon(Icons.language, color: isDarkMode ? Colors.white : Colors.black),
+//             ),
+//             const SizedBox(width: 12),
+//             const _PrimaryCTA(text: 'Book an appointment'),
+//           ] else ...[
+//             const _PrimaryCTA(text: 'Book'),
+//             const SizedBox(width: 8),
+//             Container(
+//               decoration: BoxDecoration(
+//                 color: Colors.white.withOpacity(0.08),
+//                 borderRadius: BorderRadius.circular(12),
+//               ),
+//               child: IconButton(
+//                 onPressed: () {},
+//                 icon: const Icon(Icons.menu, color: Colors.white),
+//               ),
+//             ),
+//           ],
+//         ],
+//       ),
+//     );
+//   }
+// }
+//
+// class _NavLink extends StatelessWidget {
+//   final String text;
+//   final bool isDarkMode;
+//   const _NavLink({required this.text, required this.isDarkMode});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: const EdgeInsets.symmetric(horizontal: 12.0),
+//       child: Text(
+//         text,
+//         style: TextStyle(
+//           color: isDarkMode ? Colors.white : Colors.black,
+//           fontSize: 14,
+//           fontWeight: FontWeight.w600,
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 
 

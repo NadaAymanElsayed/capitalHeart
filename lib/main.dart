@@ -1,45 +1,78 @@
 import 'package:flutter/material.dart';
-import 'features/presentation/view/home_screen.dart';
-import 'features/test.dart';
+import 'features/home/data/doctor_repository_impl.dart';
+import 'features/home/data/service_repo_impl.dart';
+import 'features/home/presention/cubit/Hero/hero_cubit.dart';
+import 'features/home/presention/cubit/blog/blog_cubit.dart';
+import 'features/home/presention/cubit/contact/contact_cubit.dart';
+import 'features/home/presention/cubit/doctors/doctors_cubit.dart';
+import 'features/home/presention/cubit/help/help_cubit.dart';
+import 'features/home/presention/cubit/home/home_cubit.dart';
+import 'features/home/presention/cubit/medical_team/medical_team_cubit.dart';
+import 'features/home/presention/cubit/navbar/navbar_cubit.dart';
+import 'features/home/presention/cubit/partner/partner_cubit.dart';
+import 'features/home/presention/cubit/service/service_cubit.dart';
+import 'features/home/presention/cubit/subscribe/subscribe_cubit.dart';
+import 'features/home/presention/cubit/testimonial/testimonial_cubit.dart';
+import 'features/home/presention/cubit/theme/theme_cubit.dart';
+import 'features/home/presention/cubit/theme/theme_state.dart';
+import 'features/home/presention/view/home.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => HomeCubit()),
+        BlocProvider(
+          create: (_) => DoctorCubit(DoctorRepositoryImpl())..fetchDoctors(),
+        ),        BlocProvider(create: (_) => BlogCubit()),
+        BlocProvider(create: (_) => ContactCubit()),
+        BlocProvider(create: (_) => HelpCubit()),
+        BlocProvider(create: (_) => HeroCubit()),
+        BlocProvider(create: (_) => MedicalTeamCubit()),
+        BlocProvider(create: (_) => PartnersCubit()),
+        BlocProvider(create: (_) => NavBarCubit()),
+        BlocProvider(
+          create: (_) => ServiceCubit(ServiceRepositoryImpl())..fetchServices(),
+        ),
+        BlocProvider(create: (_) => SubscribeCubit()),
+        BlocProvider(create: (_) => TestimonialCubit()),
+        BlocProvider(create: (_) => ThemeCubit()),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  bool isDarkMode = false;
-
-  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Clinic Landing',
-      theme: ThemeData(
-        brightness: Brightness.light,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFF8A00)),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        brightness: Brightness.dark,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFF8A00),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
-      themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
-      home: HomeScreen(
-        onThemeChanged: () {
-          setState(() {
-            isDarkMode = !isDarkMode;
-          });
+    return BlocProvider(
+      create: (_) => ThemeCubit(),
+      child: BlocBuilder<ThemeCubit, ThemeState>(
+        builder: (context, state) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'Clinic Landing',
+            theme: ThemeData(
+              brightness: Brightness.light,
+              colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFF8A00)),
+              useMaterial3: true,
+            ),
+            darkTheme: ThemeData(
+              brightness: Brightness.dark,
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: const Color(0xFFFF8A00),
+                brightness: Brightness.dark,
+              ),
+              useMaterial3: true,
+            ),
+            themeMode: state.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+            home: const HomeScreen(),
+          );
         },
       ),
     );
@@ -54,7 +87,9 @@ class Breakpoints {
 }
 
 bool isDesktop(BuildContext context) => MediaQuery.of(context).size.width >= Breakpoints.desktop;
-bool isTablet(BuildContext context) => MediaQuery.of(context).size.width >= Breakpoints.tablet && MediaQuery.of(context).size.width < Breakpoints.desktop;
+bool isTablet(BuildContext context) =>
+    MediaQuery.of(context).size.width >= Breakpoints.tablet && MediaQuery.of(context).size.width < Breakpoints.desktop;
 bool isMobile(BuildContext context) => MediaQuery.of(context).size.width < Breakpoints.tablet;
+
 
 
