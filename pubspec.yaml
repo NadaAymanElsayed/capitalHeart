@@ -38,6 +38,8 @@ dependencies:
   marquee_widget: ^1.2.0
   flutter_bloc: ^9.1.1
   equatable: ^2.0.7
+  google_maps_flutter_web: ^0.5.13
+  font_awesome_flutter: ^10.9.1
 
 dev_dependencies:
   flutter_test:
@@ -66,6 +68,7 @@ flutter:
     - assets/images/homereview.png
     - assets/images/home.png
     - assets/images/logo.png
+    - assets/images/logo2.png
     - assets/images/hero.png
     - assets/images/1.png
     - assets/images/2.png
@@ -104,6 +107,11 @@ flutter:
     - assets/images/partnerSection/2.png
     - assets/images/partnerSection/4.png
     - assets/images/partnerSection/5.png
+    - assets/images/location/heart.png
+    - assets/images/location/phone.png
+    - assets/images/location/address.png
+    - assets/images/footer/phoneW.png
+    - assets/images/login/
 
 
 

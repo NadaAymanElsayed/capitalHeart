@@ -1,5 +1,6 @@
 class AppAssets {
   static const String logo         = "assets/images/logo.png";
+  static const String logo2         = "assets/images/logo2.png";
   static const String home         = "assets/images/home.png";
   static const String homereview = "assets/images/homereview.png";
   static const String container = "assets/images/container.png";
@@ -49,6 +50,13 @@ class AppAssets {
   static const String partnerSection4 = "assets/images/partnerSection/4.png";
   static const String partnerSection5 = "assets/images/partnerSection/5.png";
   static const String hero = "assets/images/hero.png";
+  static const String locationHeart = "assets/images/location/heart.png";
+  static const String locationPhone = "assets/images/location/phone.png";
+  static const String locationAddress = "assets/images/location/address.png";
+  static const String phoneW = "assets/images/footer/phoneW.png";
+  static const String login = "assets/images/login/login.png";
+  static const String loginLogo = "assets/images/login/logo3.png";
+  static const String iconG = "assets/images/login/iconG.png";
 
 
 

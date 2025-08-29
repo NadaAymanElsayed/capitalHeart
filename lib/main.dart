@@ -1,6 +1,8 @@
+import 'package:capital_heart/features/login/log_in.dart';
 import 'package:flutter/material.dart';
 import 'features/home/data/doctor_repository_impl.dart';
 import 'features/home/data/service_repo_impl.dart';
+import 'features/home/domian/repo/stat_repo.dart';
 import 'features/home/presention/cubit/Hero/hero_cubit.dart';
 import 'features/home/presention/cubit/blog/blog_cubit.dart';
 import 'features/home/presention/cubit/contact/contact_cubit.dart';
@@ -24,21 +26,18 @@ void main() {
     MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => HomeCubit()),
-        BlocProvider(
-          create: (_) => DoctorCubit(DoctorRepositoryImpl())..fetchDoctors(),
-        ),        BlocProvider(create: (_) => BlogCubit()),
-        BlocProvider(create: (_) => ContactCubit()),
+        BlocProvider(create: (_) => DoctorCubit(DoctorRepositoryImpl())..fetchDoctors()),
+        BlocProvider(create: (_) => BlogCubit()),
+        BlocProvider(create: (_) => ContactCubit(StatRepository())..loadStats()),
         BlocProvider(create: (_) => HelpCubit()),
         BlocProvider(create: (_) => HeroCubit()),
         BlocProvider(create: (_) => MedicalTeamCubit()),
         BlocProvider(create: (_) => PartnersCubit()),
         BlocProvider(create: (_) => NavBarCubit()),
-        BlocProvider(
-          create: (_) => ServiceCubit(ServiceRepositoryImpl())..fetchServices(),
-        ),
+        BlocProvider(create: (_) => ServiceCubit(ServiceRepositoryImpl())..fetchServices()),
         BlocProvider(create: (_) => SubscribeCubit()),
         BlocProvider(create: (_) => TestimonialCubit()),
-        BlocProvider(create: (_) => ThemeCubit()),
+        BlocProvider(create: (_) => ThemeCubit()..setDarkMode(true)), // هنا افتراضي دارك
       ],
       child: const MyApp(),
     ),
@@ -50,34 +49,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => ThemeCubit(),
-      child: BlocBuilder<ThemeCubit, ThemeState>(
-        builder: (context, state) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: 'Clinic Landing',
-            theme: ThemeData(
-              brightness: Brightness.light,
-              colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFF8A00)),
-              useMaterial3: true,
-            ),
-            darkTheme: ThemeData(
+    return BlocBuilder<ThemeCubit, ThemeState>(
+      builder: (context, state) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Clinic Landing',
+          theme: ThemeData(
+            brightness: Brightness.light,
+            colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFF8A00)),
+            useMaterial3: true,
+          ),
+          darkTheme: ThemeData(
+            brightness: Brightness.dark,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFFFF8A00),
               brightness: Brightness.dark,
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFFFF8A00),
-                brightness: Brightness.dark,
-              ),
-              useMaterial3: true,
             ),
-            themeMode: state.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-            home: const HomeScreen(),
-          );
-        },
-      ),
+            useMaterial3: true,
+          ),
+          themeMode: state.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+          home: const LoginPage(),
+        );
+      },
     );
   }
 }
+
 
 
 /// --- Responsive helpers ---

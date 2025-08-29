@@ -1,8 +1,10 @@
 import 'package:capital_heart/features/home/presention/view/sections/contact_section.dart';
 import 'package:capital_heart/features/home/presention/view/sections/doctors_section.dart';
+import 'package:capital_heart/features/home/presention/view/sections/footer_section.dart';
 import 'package:capital_heart/features/home/presention/view/sections/help_section.dart';
 import 'package:capital_heart/features/home/presention/view/sections/hero_section.dart';
 import 'package:capital_heart/features/home/presention/view/sections/blog_section.dart';
+import 'package:capital_heart/features/home/presention/view/sections/location_section/location_section.dart';
 import 'package:capital_heart/features/home/presention/view/sections/medical_team_section.dart';
 import 'package:capital_heart/features/home/presention/view/sections/navbar_section.dart';
 import 'package:capital_heart/features/home/presention/view/sections/partners_section.dart';
@@ -12,7 +14,6 @@ import 'package:capital_heart/features/home/presention/view/sections/testimonial
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/navbar/navbar_cubit.dart';
-import '../widgets/service.dart';
 import 'sections/about_section.dart';
 import '../cubit/home/home_cubit.dart';
 import '../cubit/home/home_state.dart';
@@ -33,19 +34,22 @@ class HomeScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 60),
                   child: ListView(
-                    children: const [
-                      AboutSection(),
-                      HeroSection(),
-                      ServiceSection(),
-                      DoctorsSection(),
-                      SizedBox(height: 300),
-                      HelpSection(),
-                      TestimonialsSection(),
-                      BlogSection(),
-                      ContactSection(),
-                      SubscribeSection(),
-                      MedicalTeamSection(),
-                      PartnersSection(),
+                    children: [
+                      const AboutSection(),
+                      const HeroSection(),
+                      const ServiceSection(),
+                      const DoctorsSection(),
+                      const SizedBox(height: 300),
+                      const HelpSection(),
+                      const TestimonialsSection(),
+                      const BlogSection(),
+                      const ContactSection(),
+                      const SubscribeSection(),
+                      const MedicalTeamSection(),
+                      const PartnersSection(),
+                      LocationSection(
+                        key: ValueKey('location_section'),),
+                      FooterSection(),
                     ],
                   ),
                 ),

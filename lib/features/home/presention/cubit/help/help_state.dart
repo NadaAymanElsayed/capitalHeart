@@ -1,8 +1,7 @@
 part of 'help_cubit.dart';
 
-abstract class HelpState {}
 
-class HelpInitial extends HelpState {}
+abstract class HelpState {}
 
 class HelpLoaded extends HelpState {
   final List<HelpService> services;

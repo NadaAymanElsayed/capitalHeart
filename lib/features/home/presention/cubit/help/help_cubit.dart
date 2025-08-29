@@ -6,10 +6,9 @@ part 'help_state.dart';
 
 
 class HelpCubit extends Cubit<HelpState> {
-  HelpCubit() : super(HelpInitial());
-
-  void loadServices() {
-    emit(HelpLoaded([
+  HelpCubit()
+      : super(
+    HelpLoaded([
       HelpService(
         image: AppAssets.help1,
         title: "Heart surgery",
@@ -25,9 +24,10 @@ class HelpCubit extends Cubit<HelpState> {
         title: "Valve diseases",
         description: "Continually reintermediate integrated processes through technically sound intellectual capital.",
       ),
-    ]));
-  }
+    ]),
+  );
 }
+
 
 
 // class HelpCubit extends Cubit<HelpState> {

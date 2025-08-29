@@ -17,12 +17,11 @@ class HelpSection extends StatelessWidget {
     return BlocProvider(
       create: (_) => HelpCubit(),
       child: Container(
-        height: 1000,
+        height: 700,
         color: isDark ? Colors.black : AppColors.white,
         padding: const EdgeInsets.all(40.0),
         child: Stack(
           children: [
-            /// left side texts
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -163,7 +162,6 @@ class HelpSection extends StatelessWidget {
                 ),
               ),
             ),
-
             /// help cards
             Column(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -182,17 +180,14 @@ class HelpSection extends StatelessWidget {
                         }).toList(),
                       );
                     }
-                    return const Center(child: CircularProgressIndicator());
+                    return const SizedBox();
                   },
                 ),
-
               ],
             ),
 
-            /// Show more
-            Positioned(
-              right: 50,
-              bottom: 250,
+            Align(
+              alignment: Alignment.bottomRight,
               child: InkWell(
                 onTap: () {},
                 child: const Text(
@@ -207,4 +202,3 @@ class HelpSection extends StatelessWidget {
     );
   }
 }
-

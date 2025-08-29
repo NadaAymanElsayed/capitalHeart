@@ -13,4 +13,5 @@ class AppColors {
   static const Color lightGray3    = Color(0xFF2A2A2A);
   static const Color darkGray2    = Color(0xFF333333);
   static const Color black    = Colors.black;
+  static const Color darkOrange    = Color(0xFFDB7A00);
 }
