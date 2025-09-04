@@ -2,11 +2,17 @@ import 'package:capital_heart/core/constant/assets/assets.dart';
 import 'package:capital_heart/core/constant/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../home/presentation/cubit/theme/theme_cubit.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import '../home/presentation/view/home.dart';
+import '../sign_up/sign_up.dart';
 
-import '../home/presention/cubit/theme/theme_cubit.dart';
 
 class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+  LoginPage({super.key});
+
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +20,7 @@ class LoginPage extends StatelessWidget {
     return Scaffold(
       body: Row(
         children: [
-
+          // -------- Left Side --------
           Expanded(
             flex: 1,
             child: Container(
@@ -35,18 +41,19 @@ class LoginPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: 200,),
+                  const SizedBox(height: 200),
                   Positioned.fill(
                     bottom: 200,
                     child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Image.asset(AppAssets.logo2)),
+                      alignment: Alignment.bottomCenter,
+                      child: Image.asset(AppAssets.logo2),
+                    ),
                   ),
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: Container(
                       color: AppColors.darkOrange,
-                      padding: const EdgeInsets.all( 50.0),
+                      padding: const EdgeInsets.all(50.0),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,7 +72,7 @@ class LoginPage extends StatelessWidget {
                                 "cardiac tests — all in one secure, easy-to-use platform.",
                             style: TextStyle(
                               fontSize: 16,
-                                color: isDarkMode ? Colors.white : Colors.black
+                              color: isDarkMode ? Colors.white : Colors.black,
                             ),
                           ),
                         ],
@@ -89,8 +96,7 @@ class LoginPage extends StatelessWidget {
                     children: [
                       Align(
                         alignment: Alignment.topLeft,
-                        child: Image.asset(AppAssets.loginLogo,
-                        ),
+                        child: Image.asset(AppAssets.loginLogo),
                       ),
                       const Text(
                         "Login",
@@ -105,22 +111,21 @@ class LoginPage extends StatelessWidget {
                       const SizedBox(height: 12),
                       const Text(
                         "Enter your credentials to login your account",
-                        style: TextStyle(color: Colors.white70,
-                            fontFamily: 'Roboto',
-                            fontWeight: FontWeight.w400),
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontFamily: 'Roboto',
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
                       const SizedBox(height: 30),
 
-                      // Username
-                      const TextField(
-                        decoration: InputDecoration(
-                          hintText: "User name",
+                      // Email
+                      TextField(
+                        controller: emailController,
+                        decoration: const InputDecoration(
+                          hintText: "Email",
                           filled: true,
                           fillColor: Colors.white10,
-                          hintStyle: TextStyle(
-                            fontFamily: 'Roboto',
-                              fontWeight: FontWeight.w400
-                          ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(Radius.circular(16)),
                           ),
@@ -129,14 +134,11 @@ class LoginPage extends StatelessWidget {
                       const SizedBox(height: 20),
 
                       // Password
-                      const TextField(
+                      TextField(
+                        controller: passwordController,
                         obscureText: true,
-                        decoration: InputDecoration(
+                        decoration: const InputDecoration(
                           hintText: "Password",
-                          hintStyle: TextStyle(
-                            fontFamily: 'Roboto',
-                            fontWeight: FontWeight.w400
-                          ),
                           filled: true,
                           fillColor: Colors.white10,
                           border: OutlineInputBorder(
@@ -146,11 +148,28 @@ class LoginPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
 
+                      // Forgot Password
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
-                          onPressed: () {},
-                          child:  Text("Forgot password?",
+                          onPressed: () async {
+                            if (emailController.text.trim().isNotEmpty) {
+                              try {
+                                await FirebaseAuth.instance.sendPasswordResetEmail(
+                                  email: emailController.text.trim(),
+                                );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text("Password reset email sent.")),
+                                );
+                              } catch (e) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text("Error: $e")),
+                                );
+                              }
+                            }
+                          },
+                          child: Text(
+                            "Forgot password?",
                             style: TextStyle(
                               color: AppColors.orange,
                               fontFamily: 'Roboto',
@@ -162,7 +181,24 @@ class LoginPage extends StatelessWidget {
 
                       // Login Button
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () async {
+                          try {
+                            final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+                              email: emailController.text.trim(),
+                              password: passwordController.text.trim(),
+                            );
+
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => const HomeScreen()),
+                            );
+                          } on FirebaseAuthException catch (e) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(e.message ?? "Login failed")),
+                            );
+                          }
+                        },
+
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
@@ -183,13 +219,16 @@ class LoginPage extends StatelessWidget {
 
                       const SizedBox(height: 20),
 
-                      // Google Button
+                      // Google Button (Placeholder)
                       OutlinedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          // TODO: Implement Google Sign-In
+                        },
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                           side: const BorderSide(color: Colors.white),
                           foregroundColor: Colors.white,
                         ),
@@ -197,13 +236,15 @@ class LoginPage extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Image.asset(AppAssets.iconG),
-                            SizedBox(width: 15,),
-                            const Text("Login with Google",
-                            style: TextStyle(
-                              fontSize: 20,
+                            const SizedBox(width: 15),
+                            const Text(
+                              "Login with Google",
+                              style: TextStyle(
+                                fontSize: 20,
                                 fontFamily: 'Roboto',
-                                fontWeight: FontWeight.w600
-                            ),),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -215,20 +256,30 @@ class LoginPage extends StatelessWidget {
                         children: [
                           const Text(
                             "Don’t have an account?",
-                            style: TextStyle(color: Colors.white70,
-                                fontFamily: 'Roboto',
-                                fontWeight: FontWeight.w400,
-                                fontSize: 23),
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontFamily: 'Roboto',
+                              fontWeight: FontWeight.w400,
+                              fontSize: 23,
+                            ),
                           ),
                           TextButton(
-                            onPressed: () {},
-                            child: const Text("Sign Up",
-                            style: TextStyle(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => SignUpPage()),
+                              );
+                            },
+                            child: const Text(
+                              "Sign Up",
+                              style: TextStyle(
                                 fontFamily: 'Roboto',
                                 fontWeight: FontWeight.w400,
-                                fontSize: 23
-                            ),),
+                                fontSize: 23,
+                              ),
+                            ),
                           ),
+
                         ],
                       ),
                     ],
@@ -242,3 +293,4 @@ class LoginPage extends StatelessWidget {
     );
   }
 }
+

@@ -40,6 +40,9 @@ dependencies:
   equatable: ^2.0.7
   google_maps_flutter_web: ^0.5.13
   font_awesome_flutter: ^10.9.1
+  firebase_auth: ^6.0.1
+  firebase_core: ^4.0.0
+  cloud_firestore: ^6.0.0
 
 dev_dependencies:
   flutter_test:
@@ -112,6 +115,9 @@ flutter:
     - assets/images/location/address.png
     - assets/images/footer/phoneW.png
     - assets/images/login/
+    - assets/images/about_us_section/About_hero_section/aboutUs.png
+    - assets/images/about_us_section/CoreValuesSection/
+    - assets/images/about_us_section/contact_section/
 
 
 

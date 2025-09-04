@@ -57,7 +57,19 @@ class AppAssets {
   static const String login = "assets/images/login/login.png";
   static const String loginLogo = "assets/images/login/logo3.png";
   static const String iconG = "assets/images/login/iconG.png";
-
+  static const String aboutUs = "assets/images/about_us_section/About_hero_section/aboutUs.png";
+  static const String coreValuesSection1 = "assets/images/about_us_section/CoreValuesSection/1.png";
+  static const String coreValuesSection2 = "assets/images/about_us_section/CoreValuesSection/2.png";
+  static const String coreValuesSection3 = "assets/images/about_us_section/CoreValuesSection/3.png";
+  static const String coreValuesSection4 = "assets/images/about_us_section/CoreValuesSection/4.png";
+  static const String coreValuesSection5 = "assets/images/about_us_section/CoreValuesSection/5.png";
+  static const String coreValuesSection6 = "assets/images/about_us_section/CoreValuesSection/6.png";
+  static const String contactSectionBG =  "assets/images/about_us_section/contact_section/bgContact.png";
+  static const String contactSectionMap =  "assets/images/about_us_section/contact_section/map.png";
+  static const String contactSectionPhone =  "assets/images/about_us_section/contact_section/pho.png";
+  static const String contactSectionHeart =  "assets/images/about_us_section/contact_section/hea.png";
+  static const String contactSectionLocation =  "assets/images/about_us_section/contact_section/loc.png";
+  static const String contactSectionMessage =  "assets/images/about_us_section/contact_section/mess.png";
 
 
 }

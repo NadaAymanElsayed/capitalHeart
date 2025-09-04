@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "347338958653",
+    "project_id": "capitalheart-1f80a",
+    "storage_bucket": "capitalheart-1f80a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:347338958653:android:a2cf487bff35ee16d18754",
+        "android_client_info": {
+          "package_name": "com.example.capital_heart"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqNQ-XBon2-w9tFgosBGkFIcTXgaZj3sk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
