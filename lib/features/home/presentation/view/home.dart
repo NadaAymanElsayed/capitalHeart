@@ -1,7 +1,6 @@
 import 'package:capital_heart/features/home/presentation/view/sections/blog_section.dart';
 import 'package:capital_heart/features/home/presentation/view/sections/contact_section.dart';
 import 'package:capital_heart/features/home/presentation/view/sections/doctors_section.dart';
-import 'package:capital_heart/features/home/presentation/view/sections/footer_section.dart';
 import 'package:capital_heart/features/home/presentation/view/sections/help_section.dart';
 import 'package:capital_heart/features/home/presentation/view/sections/hero_section.dart';
 import 'package:capital_heart/features/home/presentation/view/sections/location_section/location_section.dart';
