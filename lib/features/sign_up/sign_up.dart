@@ -415,7 +415,7 @@ class BranchDropdown extends StatelessWidget {
       onChanged: onChanged,
       decoration: InputDecoration(
         hintText: "Hospital Branch",
-        fillColor: AppColors.darkGray,
+        fillColor: AppColors.liteBlack,
         filled: true,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(30)),
       ),

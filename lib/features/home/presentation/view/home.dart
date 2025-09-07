@@ -51,15 +51,6 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: BlocProvider(
-                  create: (_) => NavBarCubit(),
-                  child: const TopNavBar(),
-                ),
-              ),
             ],
           ),
         );

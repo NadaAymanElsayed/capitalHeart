@@ -4,11 +4,6 @@ import 'navbar_state.dart';
 class NavBarCubit extends Cubit<NavBarState> {
   NavBarCubit() : super(NavBarState(isDarkMode: false, isMenuOpen: false));
 
-  void toggleTheme() {
-    emit(state.copyWith(isDarkMode: !state.isDarkMode));
-  }
-
-  void toggleMenu() {
-    emit(state.copyWith(isMenuOpen: !state.isMenuOpen));
-  }
+  void toggleMenu() => emit(state.copyWith(isMenuOpen: !state.isMenuOpen));
+  void setSelectedIndex(int index) => emit(state.copyWith(selectedIndex: index));
 }

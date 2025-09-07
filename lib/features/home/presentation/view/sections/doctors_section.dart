@@ -21,63 +21,80 @@ class DoctorsSection extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           } else if (state is DoctorLoaded) {
             return SingleChildScrollView(
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Column(
-                    children: [
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          if (constraints.maxWidth < 800) {
-                            return Column(
-                              children: [
-                                Image.asset(AppAssets.docwalid, height: 300, fit: BoxFit.contain),
-                                const SizedBox(height: 20),
-                                buildTexts(context),
-                              ],
-                            );
-                          } else {
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  flex: 1,
-                                  child: Image.asset(AppAssets.docwalid, height: 500, fit: BoxFit.contain),
-                                ),
-                                const SizedBox(width: 30),
-                                Expanded(flex: 2, child: Padding(padding: const EdgeInsets.only(top: 20), child: buildTexts(context))),
-                              ],
-                            );
-                          }
-                        },
-                      ),
-                      const SizedBox(height: 200),
+              child: Container(
+                height: 700, // طول السيكشن الكلي
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      AppColors.liteBlack, // الرمادي
+                      AppColors.black,     // الأسود
                     ],
+                    stops: [0.7, 0.3],    // التحكم بطول كل لون
                   ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 120, right: 125),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Column(
+                        children: [
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              if (constraints.maxWidth < 800) {
+                                return Column(
+                                  children: [
+                                    Image.asset(AppAssets.docwalid, height: 300, fit: BoxFit.contain),
+                                    const SizedBox(height: 20),
+                                    buildTexts(context),
+                                  ],
+                                );
+                              } else {
+                                return Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      flex: 1,
+                                      child: Image.asset(AppAssets.docwalid, height: 500, fit: BoxFit.contain),
+                                    ),
+                                    const SizedBox(width: 30),
+                                    Expanded(flex: 2, child: Padding(padding: const EdgeInsets.only(top: 20), child: buildTexts(context))),
+                                  ],
+                                );
+                              }
+                            },
+                          ),
+                          const SizedBox(height: 200),
+                        ],
+                      ),
 
-                  Positioned(
-                    bottom: -270,
-                    left: 180,
-                    right: 0,
-                    child: SizedBox(
-                      height: 500,
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            for (var i = 0; i < state.doctors.length; i++) ...[
-                              DoctorCard(
-                                doctor: state.doctors[i],
-                                adjusted: i % 2 == 0,
-                              ),
-                              const SizedBox(width: 15),
-                            ]
-                          ],
+                      Positioned(
+                        bottom: -350,
+                        left: 140,
+                        right: 0,
+                        child: SizedBox(
+                          height: 600,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                for (var i = 0; i < state.doctors.length; i++) ...[
+                                  DoctorCard(
+                                    doctor: state.doctors[i],
+                                    adjusted: i % 2 == 0,
+                                  ),
+                                  const SizedBox(width: 8),
+                                ]
+                              ],
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
+                ),
               ),
             );
           } else {
@@ -96,10 +113,14 @@ class DoctorsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("INTRODUCING OUR TEAM", style: TextStyle(color: secondaryTextColor, fontSize: 14)),
-        const SizedBox(height: 10),
+        Text("INTRODUCING OUR TEAM", style: TextStyle(
+            color: secondaryTextColor,
+            fontSize: 25,
+            fontFamily:'Roboto',
+            fontWeight: FontWeight.w400)),
+        const SizedBox(height: 5),
         Container(width: 60, height: 2, color: AppColors.orange),
-        const SizedBox(height: 10),
+        const SizedBox(height: 5),
         RichText(
           text: TextSpan(
             children: [
@@ -107,12 +128,17 @@ class DoctorsSection extends StatelessWidget {
                 text: "Great Passion \n",
                 style: TextStyle(
                   fontFamily: 'Playfair',
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
                   color: Colors.orange,
-                  fontSize: 33,
+                  fontSize: 40,
                 ),
               ),
-              TextSpan(text: "for healing", style: TextStyle(color: textColor, fontSize: 28)),
+              TextSpan(text: "for healing",
+                  style: TextStyle(color: textColor,
+                    fontFamily: 'Playfair',
+                      fontSize: 40,
+                    fontWeight: FontWeight.w400,
+                  )),
             ],
           ),
         ),
@@ -120,11 +146,11 @@ class DoctorsSection extends StatelessWidget {
         Text(
           "Some up and coming trends are healthcare consolidation for independent healthcare \ncenters that see a cut in unforeseen payouts. High deductible health plans are also \nexpected to transpire along with a growth of independent practices.",
           style: TextStyle(
-              color: isDark ? Colors.white : AppColors.darkGray,
+              color: isDark ? Colors.white : AppColors.liteBlack,
               fontSize: 14,
           fontFamily: 'Roboto'),
         ),
-        SizedBox(height: 20,),
+        SizedBox(height: 10,),
         Align(
           alignment: Alignment.bottomCenter,
           child: Column(
@@ -151,7 +177,7 @@ class DoctorsSection extends StatelessWidget {
 
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 5),
         Row(
           children: [
             Image.asset(AppAssets.team, height: 100),

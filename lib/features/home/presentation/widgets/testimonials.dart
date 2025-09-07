@@ -12,10 +12,11 @@ Widget buildTestimonialCard({
     child: Column(
       children: [
         Container(
-          height: 120,
+          height: 160,
+
           alignment: Alignment.topCenter,
           child: CircleAvatar(
-            radius: 60,
+            radius: 80,
             backgroundImage: AssetImage(testimonial.imagePath),
           ),
         ),
@@ -24,6 +25,8 @@ Widget buildTestimonialCard({
           testimonial.testimonial,
           textAlign: TextAlign.center,
           style: TextStyle(
+            fontFamily: 'Roboto',
+            fontWeight: FontWeight.w500,
             color: textColor,
             fontSize: 14,
             height: 1.5,
@@ -31,23 +34,26 @@ Widget buildTestimonialCard({
         ),
         const SizedBox(height: 12),
         Container(
-          width: 60,
+          width: 100,
           height: 2,
-          color: accentColor,
+          color: Color.fromRGBO(255, 255, 255, 0.5),
         ),
         const SizedBox(height: 8),
         Text(
           testimonial.name,
           style: TextStyle(
+            fontFamily: 'Roboto',
+            fontWeight: FontWeight.w500,
             color: textColor,
             fontSize: 16,
-            fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           testimonial.role,
           style: TextStyle(
+            fontFamily: 'Roboto',
+            fontWeight: FontWeight.w400,
             color: textColor,
             fontSize: 12,
           ),

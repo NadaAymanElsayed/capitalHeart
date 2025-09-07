@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constant/colors/app_colors.dart';
+import '../../../../widgets/custom_button.dart';
 import '../../domian/entities/doctor.dart';
 
 
@@ -17,8 +18,9 @@ class DoctorCard extends StatelessWidget {
 
     return SizedBox(
       width: 240,
-      height: adjusted ? 600 : 650,
+      height: adjusted ? 650 : 700,
       child: Card(
+        color: AppColors.liteBlack,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         elevation: 4,
         child: Column(
@@ -26,17 +28,14 @@ class DoctorCard extends StatelessWidget {
             Stack(
               clipBehavior: Clip.none,
               children: [
-                ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                  child: Image.asset(
-                    doctor.image,
-                    height: 220,
-                    width: double.infinity,
-                    fit: BoxFit.contain,
-                  ),
+                Image.asset(
+                  doctor.image,
+                  height: 240,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
                 ),
                 Positioned(
-                  top: 190,
+                  top: 210,
                   left: (240 / 2) - 30,
                   child: CircleAvatar(
                     radius: 30,
@@ -82,25 +81,35 @@ class DoctorCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 30),
-                  ElevatedButton(
+                  CustomButton(
+                    text: "FIND OUT MORE",
+                    fontSize: 14,
+                    fontFamily: 'Roboto',
+                    fontWeight: FontWeight.w700,
+                    backgroundColor: isDark ? Colors.white : AppColors.liteBlack,
+                    textColor: isDark ? Colors.black : Colors.white,
                     onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: isDark ? Colors.white : AppColors.darkGray,
-                      foregroundColor: isDark ? Colors.black : Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-                    ),
-                    child: const Text(
-                      "FIND OUT MORE",
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Roboto',
-                      ),
-                    ),
                   ),
+
+                  // ElevatedButton(
+                  //   onPressed: () {},
+                  //   style: ElevatedButton.styleFrom(
+                  //     backgroundColor: isDark ? Colors.white : AppColors.liteBlack,
+                  //     foregroundColor: isDark ? Colors.black : Colors.white,
+                  //     shape: RoundedRectangleBorder(
+                  //       borderRadius: BorderRadius.circular(20),
+                  //     ),
+                  //     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                  //   ),
+                  //   child: const Text(
+                  //     "FIND OUT MORE",
+                  //     style: TextStyle(
+                  //       fontSize: 14,
+                  //       fontWeight: FontWeight.bold,
+                  //       fontFamily: 'Roboto',
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),

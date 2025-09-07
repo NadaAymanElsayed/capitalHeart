@@ -62,7 +62,7 @@ class BlogCard extends StatelessWidget {
                       blog.title,
                       style: TextStyle(
                         color: Theme.of(context).brightness == Brightness.dark
-                            ? AppColors.darkGray
+                            ? AppColors.liteBlack
                             : AppColors.white,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -116,21 +116,6 @@ class BlogCard extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-          // Floating + Icon
-          Positioned(
-            top: 155,
-            left: 16,
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: const BoxDecoration(
-                color: Colors.orange,
-                shape: BoxShape.circle,
-              ),
-              child:
-              const Icon(Icons.add, color: Colors.white, size: 20),
-            ),
           ),
         ],
       ),

@@ -6,17 +6,17 @@ class StatRepository {
       Stat(
         title: "10K+",
         subtitle: "VISITORS",
-        description: "Visitors welcomed, reflecting our community’s trust in our care.",
+        description: "Visitors welcomed, reflecting\nour community’s trust in our\ncare.",
       ),
       Stat(
         title: "95%",
         subtitle: "HEALING SUCCESS",
-        description: "Progressively maintain extensive infomediaries via extensible niches.",
+        description: "Progressively maintain extensive\ninfomediaries via extensible\nniches.",
       ),
       Stat(
         title: "500+",
         subtitle: "PATIENTS SERVED",
-        description: "Proactively fabricate one-to-one materials via effective e-business.",
+        description: "Proactively fabricate one-to-one\nmaterials via effective\ne-business.",
       ),
       Stat(
         title: "15+",
@@ -26,7 +26,7 @@ class StatRepository {
       Stat(
         title: "20+",
         subtitle: "YEARS OF EXPERIENCE",
-        description: "Dynamically reinvent market-driven opportunities and ubiquitous interfaces.",
+        description: "Dynamically reinvent market-\ndriven opportunities and\nubiquitous interfaces.",
       ),
     ];
   }

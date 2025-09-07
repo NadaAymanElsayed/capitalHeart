@@ -16,178 +16,184 @@ class HelpSection extends StatelessWidget {
 
     return BlocProvider(
       create: (_) => HelpCubit(),
-      child: Container(
-        height: 700,
-        color: isDark ? Colors.black : AppColors.white,
-        padding: const EdgeInsets.all(40.0),
-        child: Stack(
+      child: Padding(
+        padding: const EdgeInsets.only(left: 125, right: 122, top: 100, bottom: 50),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Column(
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'SERVICES AT ONE GLANCE',
-                  style: TextStyle(
-                    color: Colors.grey,
-                    fontSize: 14,
-                    letterSpacing: 1.2,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Container(width: 60, height: 2, color: AppColors.orange),
-                RichText(
-                  text: TextSpan(
-                    style: const TextStyle(
-                      fontSize: 48,
-                      fontWeight: FontWeight.bold,
-                      height: 1.2,
-                    ),
+                // Left Section
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TextSpan(
-                        text: 'How can we\n',
-                        style: TextStyle(color: primaryTextColor),
+                      const Text(
+                        'SERVICES AT ONE GLANCE',
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 25,
+                          letterSpacing: 1.2,
+                          fontWeight: FontWeight.w400,
+                          fontFamily: 'Roboto',
+                        ),
                       ),
-                      const TextSpan(
-                        text: 'Help you?',
-                        style: TextStyle(color: AppColors.orange),
+                      const SizedBox(height: 10),
+                      Container(width: 60, height: 2, color: AppColors.orange),
+                      RichText(
+                        text: TextSpan(
+                          style: const TextStyle(
+                            fontSize: 48,
+                            fontWeight: FontWeight.bold,
+                            height: 1.2,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: 'How can we\n',
+                              style: TextStyle(
+                                color: primaryTextColor,
+                                fontFamily: 'Playfair',
+                                fontWeight: FontWeight.w400,
+                                fontSize: 50,
+                              ),
+                            ),
+                            const TextSpan(
+                              text: 'Help you?',
+                              style: TextStyle(
+                                color: AppColors.orange,
+                                fontFamily: 'Playfair',
+                                fontWeight: FontWeight.w800,
+                                fontSize: 50,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        width: 500,
+                        child: Text(
+                          'Credibly innovate granular internal or “organic“ sources whereas high standards in web-readiness. Energistically scale future-proof core competencies vis-a-vis impactful experiences. Dramatically synthesize integrated schemas with optimal networks.',
+                          style: TextStyle(
+                            color: primaryTextColor,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w400,
+                            height: 1.6,
+                            fontFamily: 'Roboto',
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  width: 500,
-                  child: Text(
-                    'Credibly innovate granular internal or “organic“ sources whereas high standards in web-readiness. Energistically scale future-proof core competencies vis-a-vis impactful experiences. Dramatically synthesize integrated schemas with optimal networks.',
-                    style: TextStyle(
-                      color: primaryTextColor,
-                      fontSize: 19,
-                      height: 1.6,
-                      fontFamily: 'Roboto',
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 60),
-              ],
-            ),
 
-            /// booking form
-            Positioned(
-              top: 0,
-              right: 0,
-              child: Container(
-                width: 404,
-                height: 333,
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  border: Border.all(color: primaryTextColor, width: 4),
-                  borderRadius: BorderRadius.circular(1),
-                  color: containerBackground,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "BOOK WITHIN MINUTES",
-                      style: TextStyle(
-                        color: secondaryTextColor,
-                        fontSize: 12,
-                        letterSpacing: 1.2,
+                const SizedBox(width: 40),
+
+                // Booking Form على اليمين
+                Container(
+                  width: 370,
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: primaryTextColor, width: 4),
+                    borderRadius: BorderRadius.circular(1),
+                    color: containerBackground,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "BOOK WITHIN MINUTES",
+                        style: TextStyle(
+                          color: secondaryTextColor,
+                          fontFamily: 'Roboto',
+                          fontSize: 16,
+                          letterSpacing: 1.2,
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(width: 60, height: 2, color: AppColors.orange),
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: AppColors.orange,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: const Text(
+                      const SizedBox(height: 8),
+                      Container(width: 60, height: 2, color: AppColors.orange),
+                      const SizedBox(height: 8),
+                      const Text(
                         'Consult our doctors',
                         style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1,
+                          fontFamily: 'Playfair',
+                          color: AppColors.orange,
+                          fontSize: 25,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      "Select the doctor you prefer to get a checkup and book a visit with them in a matter of minutes. Simply select from the list below.",
-                      style: TextStyle(color: secondaryTextColor, fontSize: 14),
-                    ),
-                    const SizedBox(height: 20),
-                    DropdownButtonFormField<String>(
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: containerBackground,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(6),
-                          borderSide: BorderSide(color: primaryTextColor),
-                        ),
-                      ),
-                      dropdownColor: containerBackground,
-                      style: TextStyle(color: primaryTextColor),
-                      hint: Text("CHOOSE A DOCTOR", style: TextStyle(color: primaryTextColor)),
-                      items: const [
-                        DropdownMenuItem(value: "doc1", child: Text("Dr. Walid Eltahlawy")),
-                        DropdownMenuItem(value: "doc2", child: Text("Dr. Anna Wilson")),
-                        DropdownMenuItem(value: "doc3", child: Text("Dr. Peggie Cannon")),
-                        DropdownMenuItem(value: "doc4", child: Text("Dr. Hubert Jackson")),
-                      ],
-                      onChanged: (value) {},
-                    ),
-                    const SizedBox(height: 20),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        color: AppColors.orange,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: const Text(
-                        'Book Appointment',
-                        textAlign: TextAlign.center,
+                      const SizedBox(height: 12),
+                      Text(
+                        "Select the doctor you prefer to get a checkup and book a visit with them in a matter of minutes. Simply select from the list below.",
                         style: TextStyle(
-                          color: Colors.white,
+                          color: secondaryTextColor,
                           fontSize: 14,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w400,
+                          fontFamily: 'Roboto',
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            /// help cards
-            Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                BlocBuilder<HelpCubit, HelpState>(
-                  builder: (context, state) {
-                    if (state is HelpLoaded) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: state.services.map((service) {
-                          return HelpCard(
-                            image: service.image,
-                            title: service.title,
-                            description: service.description,
-                          );
-                        }).toList(),
-                      );
-                    }
-                    return const SizedBox();
-                  },
+                      const SizedBox(height: 20),
+                      DropdownButtonFormField<String>(
+                        decoration: InputDecoration(
+                          filled: true,
+                          fillColor: const Color(0x12F0EAE1),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(30),
+                            borderSide: BorderSide(color: primaryTextColor),
+                          ),
+                        ),
+                        dropdownColor: containerBackground,
+                        style: TextStyle(color: primaryTextColor),
+                        hint: Text(
+                          "CHOOSE A DOCTOR",
+                          style: TextStyle(color: primaryTextColor,
+                          fontFamily: 'Roboto',
+                          fontWeight: FontWeight.w700,
+                          fontSize: 10),
+                        ),
+                        items: const [
+                          DropdownMenuItem(value: "doc1", child: Text("Dr. Walid Eltahlawy")),
+                          DropdownMenuItem(value: "doc2", child: Text("Dr. Anna Wilson")),
+                          DropdownMenuItem(value: "doc3", child: Text("Dr. Peggie Cannon")),
+                          DropdownMenuItem(value: "doc4", child: Text("Dr. Hubert Jackson")),
+                        ],
+                        onChanged: (value) {},
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
 
+            const SizedBox(height: 60),
+
+            // Help Cards في المنتصف
+            BlocBuilder<HelpCubit, HelpState>(
+              builder: (context, state) {
+                if (state is HelpLoaded) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: state.services.map((service) {
+                      return HelpCard(
+                        image: service.image,
+                        title: service.title,
+                        description: service.description,
+                      );
+                    }).toList(),
+                  );
+                }
+                return const SizedBox();
+              },
+            ),
+
+            const SizedBox(height: 20),
+
+            // Show More Services على اليمين
             Align(
-              alignment: Alignment.bottomRight,
+              alignment: Alignment.centerRight,
               child: InkWell(
                 onTap: () {},
                 child: const Text(
@@ -202,3 +208,6 @@ class HelpSection extends StatelessWidget {
     );
   }
 }
+
+
+

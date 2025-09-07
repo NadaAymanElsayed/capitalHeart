@@ -24,7 +24,7 @@ class DoctorRepositoryImpl {
       ),
       Doctor(
         image: AppAssets.doc3,
-        smallImage: AppAssets.icondrs,
+        smallImage: AppAssets.icondrwalid,
         name: "Peggie Cannon",
         description: "Seamlessly visualize quality intellectual capital without superior collaboration and installed base portals.",
         title: 'LEAD NURSE',
@@ -32,7 +32,7 @@ class DoctorRepositoryImpl {
       ),
       Doctor(
         image: AppAssets.doc4,
-        smallImage: AppAssets.icondrs,
+        smallImage: AppAssets.icondrwalid,
         name: "Hubert Jackson",
         description: "Energistically scale future-proof core competencies vis-a-vis impactful experiences with optimal networks.\n ",
         title: 'NURSE',

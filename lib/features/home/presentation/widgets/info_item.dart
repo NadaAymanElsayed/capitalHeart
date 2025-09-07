@@ -1,12 +1,13 @@
+import 'package:capital_heart/core/constant/colors/app_colors.dart';
 import 'package:flutter/material.dart';
-
 import '../../domian/entities/service.dart';
 
 class InfoItemWidget extends StatelessWidget {
   final String? imagePath;
-  final List<InfoRowData> rows; // لازم تكون required وغير nullable
+  final List<InfoRowData> rows;
   final double leadingSize;
   final double rowSpacing;
+
 
   const InfoItemWidget({
     super.key,
@@ -14,6 +15,7 @@ class InfoItemWidget extends StatelessWidget {
     required this.rows,
     this.leadingSize = 40,
     this.rowSpacing = 16,
+
   });
 
   @override
@@ -23,23 +25,24 @@ class InfoItemWidget extends StatelessWidget {
       children: [
         if (imagePath != null)
           Transform.translate(
-            offset: const Offset(0, -15), // يرفع الصورة 20 بكسل للأعلى
-            child: SizedBox(
-              height: 200,
-              width: double.infinity,
-              child: ClipRRect(
-                child: Image.asset(
-                  imagePath!,
-                  fit: BoxFit.cover,
-                ),
+            offset: const Offset(0, -15),
+            child: Container(
+              width: double.infinity, // عرض كامل
+              height: 210,
+              color: Colors.transparent,
+              child: Image.asset(
+                imagePath!,
+                fit: BoxFit.cover,
               ),
             ),
           ),
 
+
+
         const SizedBox(height: 25),
         ...rows.map((row) {
           return Padding(
-            padding: EdgeInsets.only(bottom: rowSpacing),
+            padding: EdgeInsets.only(bottom: rowSpacing, left: 10),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -52,28 +55,31 @@ class InfoItemWidget extends StatelessWidget {
                   )
                 else
                   SizedBox(width: leadingSize, height: leadingSize),
-                const SizedBox(width: 12),
+                const SizedBox(width: 9),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        row.subtitle,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 12,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 10.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          row.subtitle,
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        row.title,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                        const SizedBox(height: 4),
+                        Text(
+                          row.title,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ],

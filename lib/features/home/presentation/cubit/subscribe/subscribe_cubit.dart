@@ -8,7 +8,7 @@ class SubscribeCubit extends Cubit<SubscribeState> {
   void loadSubscribeData() {
     final item = SubscribeItem(
       title: "GET THE NOTIFICATION",
-      description: "Sign up for Medicare newsletter to receive all the new offers and discounts from Medicare clinic. Discounts are only valid for our newsletter subscribers.",
+      description: "Sign up for Medicare newsletter to receive all the new offers and\ndiscounts from Medicare clinic. Discounts are only valid for\nour newsletter subscribers.",
     );
 
     emit(SubscribeLoaded(item));

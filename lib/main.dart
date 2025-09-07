@@ -1,5 +1,8 @@
+import 'package:capital_heart/core/constant/colors/app_colors.dart';
+import 'package:capital_heart/widgets/indexed_stack.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'features/about_us/presentation/cubit/about_us/about_us_cubit.dart';
 import 'features/home/data/doctor_repository_impl.dart';
 import 'features/home/data/service_repo_impl.dart';
@@ -18,41 +21,46 @@ import 'features/home/presentation/cubit/subscribe/subscribe_cubit.dart';
 import 'features/home/presentation/cubit/testimonial/testimonial_cubit.dart';
 import 'features/home/presentation/cubit/theme/theme_cubit.dart';
 import 'features/home/presentation/cubit/theme/theme_state.dart';
-import 'features/home/presentation/view/home.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'firebase_options.dart';
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
   runApp(
-    MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => AboutUsCubit()),
-        BlocProvider(create: (_) => HomeCubit()),
-        BlocProvider(create: (_) => DoctorCubit(DoctorRepositoryImpl())..fetchDoctors()),
-        BlocProvider(create: (_) => BlogCubit()),
-        BlocProvider(create: (_) => ContactCubit(StatRepository())..loadStats()),
-        BlocProvider(create: (_) => HelpCubit()),
-        BlocProvider(create: (_) => HeroCubit()),
-        BlocProvider(create: (_) => MedicalTeamCubit()),
-        BlocProvider(create: (_) => PartnersCubit()),
-        BlocProvider(create: (_) => NavBarCubit()),
-        BlocProvider(create: (_) => ServiceCubit(ServiceRepositoryImpl())..fetchServices()),
-        BlocProvider(create: (_) => SubscribeCubit()),
-        BlocProvider(create: (_) => TestimonialCubit()),
-        BlocProvider(create: (_) => ThemeCubit()..setDarkMode(true)),
-      ],
-      child: const MyApp(),
+    ScreenUtilInit(
+      designSize: const Size(1440, 1024),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => AboutUsCubit()),
+            BlocProvider(create: (_) => HomeCubit()),
+            BlocProvider(create: (_) => DoctorCubit(DoctorRepositoryImpl())..fetchDoctors()),
+            BlocProvider(create: (_) => BlogCubit()),
+            BlocProvider(create: (_) => ContactCubit(StatRepository())..loadStats()),
+            BlocProvider(create: (_) => HelpCubit()),
+            BlocProvider(create: (_) => HeroCubit()),
+            BlocProvider(create: (_) => MedicalTeamCubit()),
+            BlocProvider(create: (_) => PartnersCubit()),
+            BlocProvider(create: (_) => NavBarCubit()),
+            BlocProvider(create: (_) => ServiceCubit(ServiceRepositoryImpl())..fetchServices()),
+            BlocProvider(create: (_) => SubscribeCubit()),
+            BlocProvider(create: (_) => TestimonialCubit()),
+            BlocProvider(create: (_) => ThemeCubit()..setDarkMode(true)),
+          ],
+          child: const MyApp(),
+        );
+      },
     ),
   );
 }
+
 
 
 class MyApp extends StatelessWidget {
@@ -69,6 +77,7 @@ class MyApp extends StatelessWidget {
             brightness: Brightness.light,
             colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFF8A00)),
             useMaterial3: true,
+            scaffoldBackgroundColor: Colors.white, // لون الخلفية في Light Mode
           ),
           darkTheme: ThemeData(
             brightness: Brightness.dark,
@@ -77,14 +86,16 @@ class MyApp extends StatelessWidget {
               brightness: Brightness.dark,
             ),
             useMaterial3: true,
+            scaffoldBackgroundColor: AppColors.black, // لون الخلفية في Dark Mode
           ),
           themeMode: state.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-          home: HomeScreen(),
+          home: MainScreen(),
         );
       },
     );
   }
 }
+
 
 
 

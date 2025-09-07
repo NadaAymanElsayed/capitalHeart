@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:capital_heart/core/constant/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constant/assets/assets.dart';
@@ -11,6 +12,7 @@ class ServiceRepositoryImpl implements ServiceRepository {
   List<Service> getServices() {
     return [
       Service(
+        backgroundColor: AppColors.orange1,
         image: AppAssets.service1,
         subtitle: "A BETTER LIFE",
         title: "Heart surgery",
@@ -18,6 +20,7 @@ class ServiceRepositoryImpl implements ServiceRepository {
             "Collaboratively build backward-compatible relationships whereas tactical paradigms.",
       ),
       Service(
+        backgroundColor: AppColors.orange2,
         image: AppAssets.service2,
         subtitle: "GETTING A NEW CHANCE",
         title: "Valve prolapse",
@@ -25,6 +28,7 @@ class ServiceRepositoryImpl implements ServiceRepository {
             "Monotonically engage intellectual capital through wireless opportunities.",
       ),
       Service(
+        backgroundColor: AppColors.orange3,
         image: AppAssets.service3,
         subtitle: "SAVING LIVES",
         title: "Emergencies",
@@ -32,6 +36,7 @@ class ServiceRepositoryImpl implements ServiceRepository {
             "Continually whiteboard superior opportunities via covalent scenarios.",
       ),
       Service(
+        backgroundColor: AppColors.orange4,
         image: AppAssets.service4,
         subtitle: "ONLINE CARE",
         title: "Virtual",

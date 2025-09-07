@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-
 import '../../../../../../core/constant/assets/assets.dart';
 import '../../../../../../core/constant/colors/app_colors.dart';
 
@@ -10,7 +8,7 @@ class FooterLinksAndContact extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.only(left: 130, right: 120),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -55,17 +53,15 @@ class FooterLinksAndContact extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 40),
-          // الجزء الثاني: رقم الطوارئ + نص
           Expanded(
             flex: 1,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const Text(
                   '+20 155 777 2331',
                   style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.orange,
                       fontSize: 40,
                       fontWeight: FontWeight.w600,
                       fontFamily: 'Roboto'),
@@ -79,9 +75,25 @@ class FooterLinksAndContact extends StatelessWidget {
                     Image.asset(AppAssets.phoneW, height: 41, width: 41),
                     const SizedBox(width: 20),
                     const Expanded(
-                      child: Text(
-                        '24/7 EMERGENCY Contact\nCall us now if you are in a medical emergency need, we will reply swiftly and provide you with a medical aid.',
-                        style: TextStyle(color: AppColors.white, fontSize: 13),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                           Text(
+                              '24/7 EMERGENCY Contact',
+                              style: TextStyle(color: AppColors.white, fontSize: 13,
+                              fontFamily: 'Playfair',
+                              fontWeight: FontWeight.w700),
+                            ),
+
+                          SizedBox(height: 5,),
+                          Text('Call us now if you are in a medical emergency need, we will reply swiftly and provide you with a medical aid.',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontWeight: FontWeight.w400,
+                            fontSize: 13
+                          ),)
+                        ],
                       ),
                     ),
                   ],

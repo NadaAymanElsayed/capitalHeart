@@ -1,10 +1,8 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/constant/assets/assets.dart';
 import '../../../../core/constant/colors/app_colors.dart';
-import '../cubit/service/service_cubit.dart';
-import '../view/sections/service.dart';
+import '../../../../widgets/custom_button.dart';
+import '../../../../widgets/hover_button.dart';
+
 
 class ServiceCard extends StatelessWidget {
   final String image;
@@ -12,6 +10,7 @@ class ServiceCard extends StatelessWidget {
   final String title;
   final String description;
   final bool isLastCard;
+  final Color backgroundColor;
 
   const ServiceCard({
     super.key,
@@ -20,6 +19,7 @@ class ServiceCard extends StatelessWidget {
     required this.title,
     required this.description,
     this.isLastCard = false,
+    required this.backgroundColor,
   });
 
   @override
@@ -28,15 +28,18 @@ class ServiceCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 10),
-        Image.asset(
-          image,
-          fit: BoxFit.cover,
-          height: 200,
-          width: double.infinity,
+        Positioned.fill(
+          child: Image.asset(
+            image,
+            fit: BoxFit.cover,
+            height: 210,
+            width: double.infinity,
+          ),
         ),
         Expanded(
           child: Container(
-            color: AppColors.orange,
+            color: backgroundColor,
+            // color: AppColors.orange,
             padding: const EdgeInsets.all(16),
             child: SingleChildScrollView(
               child: Column(
@@ -47,9 +50,9 @@ class ServiceCard extends StatelessWidget {
                     subtitle.toUpperCase(),
                     style: const TextStyle(
                       color: Colors.white70,
-                      fontSize: 17,
+                      fontSize: 14,
                       fontFamily: 'Roboto',
-                      fontWeight: FontWeight.w100,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                   const SizedBox(height: 15),
@@ -63,9 +66,9 @@ class ServiceCard extends StatelessWidget {
                     title,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Playfair'),
+                        fontSize: 23,
+                      fontFamily: 'Playfair',
+                      fontWeight: FontWeight.w500,),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -73,28 +76,22 @@ class ServiceCard extends StatelessWidget {
                     style: const TextStyle(
                         color: Colors.white70,
                         fontSize: 13,
-                        fontFamily: 'Roboto'),
+                        fontFamily: 'Roboto',
+                      fontWeight: FontWeight.w400
+                    ),
                   ),
-                  SizedBox(height: isLastCard ? 110 : 90),
+                  SizedBox(height: isLastCard ? 100 : 80),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                        ),
+                      HoverButton(
+                        text: "FIND OUT MORE",
+                        fontSize: 14,
+                        fontFamily: 'Roboto',
+                        fontWeight: FontWeight.w700,
+                        backgroundColor: Colors.white,
+                        textColor: Colors.black,
                         onPressed: () {},
-                        child: const Text(
-                          "FIND OUT MORE",
-                          style: TextStyle(
-                            fontFamily: 'Roboto',
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
                       ),
                     ],
                   ),

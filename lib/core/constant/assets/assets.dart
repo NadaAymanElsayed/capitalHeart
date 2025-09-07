@@ -6,9 +6,9 @@ class AppAssets {
   static const String container = "assets/images/container.png";
   static const String service1 = "assets/images/1.png";
   static const String service2 = "assets/images/2.png";
-  static const String service3 = "assets/images/3.png";
-  static const String service4 = "assets/images/4.png";
-  static const String service5 = "assets/images/5.png";
+  static const String service3 = "assets/images/services_section/card3.png";
+  static const String service4 = "assets/images/services_section/card4.png";
+  static const String service5 = "assets/images/services_section/card5.png";
   static const String doc = "assets/images/doc.png";
   static const String docs = "assets/images/docs.png";
   static const String help = "assets/images/help.png";
@@ -22,7 +22,7 @@ class AppAssets {
   static const String doctest2 = "assets/testimonials/2.png";
   static const String doctest3 = "assets/testimonials/3.png";
   static const String doctest4 = "assets/testimonials/4.png";
-  static const String frame = "assets/testimonials/frame.png";
+  static const String frame = "assets/testimonials/frameTest.png";
   static const String team = "assets/images/team.png";
   static const String heart = "assets/images/heart.png";
   static const String signaturedark = "assets/images/signature/darkmode.png";
@@ -38,8 +38,8 @@ class AppAssets {
   static const String blog1 = "assets/images/blog/blog1.png";
   static const String blog2 = "assets/images/blog/blog2.png";
   static const String blog3 = "assets/images/blog/blog3.png";
-  static const String subdark = "assets/images/subscribe/dark.png";
-  static const String subright = "assets/images/subscribe/light.png";
+  static const String subDark = "assets/images/subscribe/darksub.png";
+  static const String subLight = "assets/images/subscribe/lightsub.png";
   static const String medicalTeam1 = "assets/images/medical_team/1.png";
   static const String medicalTeam2 = "assets/images/medical_team/2.png";
   static const String medicalTeam3 = "assets/images/medical_team/3.png";
@@ -49,7 +49,7 @@ class AppAssets {
   static const String partnerSection3 = "assets/images/partnerSection/3.png";
   static const String partnerSection4 = "assets/images/partnerSection/4.png";
   static const String partnerSection5 = "assets/images/partnerSection/5.png";
-  static const String hero = "assets/images/hero.png";
+  static const String hero = "assets/images/hero_section/hero.png";
   static const String locationHeart = "assets/images/location/heart.png";
   static const String locationPhone = "assets/images/location/phone.png";
   static const String locationAddress = "assets/images/location/address.png";
@@ -70,6 +70,12 @@ class AppAssets {
   static const String contactSectionHeart =  "assets/images/about_us_section/contact_section/hea.png";
   static const String contactSectionLocation =  "assets/images/about_us_section/contact_section/loc.png";
   static const String contactSectionMessage =  "assets/images/about_us_section/contact_section/mess.png";
-
+  static const String frame1 =  "assets/images/hero_section/frame1.png";
+  static const String frame2 =  "assets/images/hero_section/frame2.png";
+  static const String frame3 =  "assets/images/hero_section/frame3.png";
+  static const String frame4 =  "assets/images/hero_section/frame4.png";
+  static const String review =  "assets/images/home/review.png";
+  static const String home2 =  "assets/images/home/home2.png";
+  static const String home3 =  "assets/images/home/home3.png";
 
 }
