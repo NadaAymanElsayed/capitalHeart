@@ -1,16 +1,36 @@
-# capital_heart
+# Capital Heart 💙
 
-A new Flutter project.
+A Flutter web project created for learning and practice.
 
-## Getting Started
+## 📝 Description
+This project was built using **Flutter Web** to practice responsive UI design and explore how Flutter can be used for website development.  
+It’s not a complete project — development was paused during the design stage — but it shows my progress and understanding of Flutter web concepts.
 
-This project is a starting point for a Flutter application.
+## 🚀 Technologies Used
+- Flutter
+- Dart
+- Responsive UI
+- Web development
 
-A few resources to get you started if this is your first Flutter project:
+## 📸 Preview
+(Add screenshots here if available, for example:)
+![Screenshot 1](assets/screenshots/home.png)
+![Screenshot 2](assets/screenshots/about.png)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 📚 Learning Goals
+- Understanding Flutter Web structure
+- Practicing layout and design using widgets
+- Experimenting with navigation and responsiveness
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🧩 Status
+**Currently paused** — project was made for learning purposes.
+
+## 💡 Future Plans
+- Complete the remaining pages and design
+- Add interactivity and animations
+- Connect with backend services
+
+---
+
+> 🩵 This project is part of my learning journey with Flutter.  
+> Feedback and suggestions are always welcome!
