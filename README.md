@@ -1,6 +1,6 @@
 # Capital Heart 💙
 
-A Flutter web project created for learning and practice.
+A Flutter web project developed as part of a work task.
 
 ## 📝 Description
 This project was built using **Flutter Web** to practice responsive UI design and explore how Flutter can be used for website development.  
